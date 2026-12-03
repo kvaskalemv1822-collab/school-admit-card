@@ -18,22 +18,22 @@
         body {
             background-color: #f1f5f9;
             color: #1e293b;
-            padding: 18px;
+            padding: 14px;
         }
 
         .container {
-            max-width: 1260px;
+            max-width: 1320px;
             margin: 0 auto;
             display: grid;
-            grid-template-columns: 370px 1fr;
-            gap: 22px;
+            grid-template-columns: 365px 1fr;
+            gap: 20px;
             align-items: start;
         }
 
         /* Left Side: Portal Form */
         .portal-form {
             background: #ffffff;
-            padding: 20px;
+            padding: 18px;
             border-radius: 12px;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
             border: 1px solid #e2e8f0;
@@ -43,24 +43,24 @@
             font-size: 17px;
             font-weight: 700;
             color: #0f172a;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             padding-bottom: 8px;
             border-bottom: 2px solid #e2e8f0;
         }
 
         .mode-bar {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin-bottom: 12px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-bottom: 10px;
         }
 
         .mode-btn {
-            padding: 8px;
+            padding: 7px 4px;
             border-radius: 7px;
             border: 1.5px solid #cbd5e1;
             background: #f8fafc;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 700;
             color: #334155;
             cursor: pointer;
@@ -74,13 +74,13 @@
 
         .slot-bar {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 6px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .slot-btn {
-            padding: 7px 4px;
+            padding: 6px 4px;
             border-radius: 6px;
             border: 1px solid #cbd5e1;
             background: #ffffff;
@@ -96,17 +96,21 @@
             border-color: #0066cc;
         }
 
+        .slot-btn.hidden-slot {
+            display: none;
+        }
+
         .section-label {
-            font-size: 11.5px;
+            font-size: 11px;
             font-weight: 700;
             text-transform: uppercase;
             color: #0284c7;
-            margin: 11px 0 6px;
+            margin: 10px 0 5px;
             letter-spacing: 0.4px;
         }
 
         .form-group {
-            margin-bottom: 8px;
+            margin-bottom: 7px;
         }
 
         .form-group label {
@@ -119,7 +123,7 @@
 
         .form-group input, .form-group textarea {
             width: 100%;
-            padding: 7px 9px;
+            padding: 6.5px 9px;
             border: 1px solid #cbd5e1;
             border-radius: 6px;
             font-size: 12.5px;
@@ -141,14 +145,14 @@
             display: grid;
             grid-template-columns: 1fr auto;
             gap: 8px;
-            margin-top: 12px;
+            margin-top: 10px;
         }
 
         .btn-print {
             background: #0066cc;
             color: #ffffff;
             border: none;
-            padding: 11px 14px;
+            padding: 10px 14px;
             border-radius: 8px;
             font-size: 13.5px;
             font-weight: 700;
@@ -163,7 +167,7 @@
             background: #e2e8f0;
             color: #1e293b;
             border: none;
-            padding: 11px 12px;
+            padding: 10px 12px;
             border-radius: 8px;
             font-size: 12.5px;
             font-weight: 700;
@@ -178,7 +182,12 @@
         .cards-sheet {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
+            gap: 14px;
+        }
+
+        .cards-sheet.six-mode {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
         }
 
         .cards-sheet.single-mode {
@@ -188,10 +197,8 @@
         }
 
         .admit-card {
-            position: relative;
-            overflow: hidden;
             background: #ffffff;
-            padding: 16px 18px;
+            padding: 14px 16px;
             border-radius: 8px;
             box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
             border: 1px solid #cbd5e1;
@@ -200,47 +207,15 @@
             justify-content: space-between;
         }
 
+        /* 6 Cards Compact Styling */
+        .cards-sheet.six-mode .admit-card {
+            padding: 8px 11px;
+            border-radius: 4px;
+        }
+
+        /* 1 Card Large Styling */
         .cards-sheet.single-mode .admit-card {
             padding: 32px 36px;
-        }
-
-        /* Many TPS Watermarks Layer */
-        .watermark-layer {
-            position: absolute;
-            inset: -25%;
-            width: 150%;
-            height: 150%;
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            grid-template-rows: repeat(6, 1fr);
-            align-items: center;
-            justify-items: center;
-            transform: rotate(-24deg);
-            pointer-events: none;
-            z-index: 1;
-            user-select: none;
-        }
-
-        .watermark-item {
-            font-size: 16px;
-            font-weight: 800;
-            letter-spacing: 3px;
-            color: rgba(11, 37, 89, 0.085);
-        }
-
-        .cards-sheet.single-mode .watermark-item {
-            font-size: 26px;
-            letter-spacing: 5px;
-            color: rgba(11, 37, 89, 0.08);
-        }
-
-        .card-content {
-            position: relative;
-            z-index: 2;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
         }
 
         /* Header with Left Logo */
@@ -250,6 +225,11 @@
             justify-content: center;
             gap: 10px;
             margin-bottom: 8px;
+        }
+
+        .cards-sheet.six-mode .card-header {
+            gap: 7px;
+            margin-bottom: 4px;
         }
 
         .cards-sheet.single-mode .card-header {
@@ -262,7 +242,7 @@
             height: 38px;
             border-radius: 50%;
             border: 1.5px solid #cbd5e1;
-            background: rgba(248, 250, 252, 0.85);
+            background: #f8fafc;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -271,6 +251,12 @@
             color: #64748b;
             font-size: 8.5px;
             font-weight: 700;
+        }
+
+        .cards-sheet.six-mode .school-logo-box {
+            width: 28px;
+            height: 28px;
+            font-size: 7px;
         }
 
         .cards-sheet.single-mode .school-logo-box {
@@ -297,6 +283,10 @@
             line-height: 1.15;
         }
 
+        .cards-sheet.six-mode .school-name {
+            font-size: 11.5px;
+        }
+
         .cards-sheet.single-mode .school-name {
             font-size: 24px;
         }
@@ -306,6 +296,11 @@
             color: #64748b;
             margin-top: 2px;
             font-weight: 500;
+        }
+
+        .cards-sheet.six-mode .school-sub {
+            font-size: 7.5px;
+            margin-top: 1px;
         }
 
         .cards-sheet.single-mode .school-sub {
@@ -323,7 +318,13 @@
             font-size: 9.5px;
             font-weight: 700;
             letter-spacing: 0.3px;
-            margin-bottom: 10px;
+            margin-bottom: 9px;
+        }
+
+        .cards-sheet.six-mode .exam-banner {
+            padding: 3px 6px;
+            font-size: 8.5px;
+            margin-bottom: 5px;
         }
 
         .cards-sheet.single-mode .exam-banner {
@@ -341,6 +342,11 @@
             margin-bottom: 8px;
         }
 
+        .cards-sheet.six-mode .details-grid {
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+
         .cards-sheet.single-mode .details-grid {
             gap: 24px;
             margin-bottom: 20px;
@@ -352,9 +358,15 @@
 
         .info-row {
             display: flex;
-            margin-bottom: 3.5px;
-            font-size: 9.8px;
+            margin-bottom: 3px;
+            font-size: 9.5px;
             line-height: 1.25;
+        }
+
+        .cards-sheet.six-mode .info-row {
+            margin-bottom: 1.8px;
+            font-size: 8.3px;
+            line-height: 1.18;
         }
 
         .cards-sheet.single-mode .info-row {
@@ -364,10 +376,14 @@
         }
 
         .info-label {
-            width: 68px;
+            width: 66px;
             color: #64748b;
             font-weight: 500;
             flex-shrink: 0;
+        }
+
+        .cards-sheet.six-mode .info-label {
+            width: 56px;
         }
 
         .cards-sheet.single-mode .info-label {
@@ -386,12 +402,17 @@
 
         /* Photo & QR Column */
         .media-col {
-            width: 58px;
+            width: 56px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             flex-shrink: 0;
+        }
+
+        .cards-sheet.six-mode .media-col {
+            width: 44px;
+            gap: 4px;
         }
 
         .cards-sheet.single-mode .media-col {
@@ -400,18 +421,24 @@
         }
 
         .photo-box {
-            width: 54px;
-            height: 64px;
+            width: 52px;
+            height: 62px;
             border: 1px solid #cbd5e1;
             border-radius: 4px;
-            background: rgba(248, 250, 252, 0.85);
+            background: #f8fafc;
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
             color: #94a3b8;
-            font-size: 8.5px;
+            font-size: 8px;
             font-weight: 600;
+        }
+
+        .cards-sheet.six-mode .photo-box {
+            width: 42px;
+            height: 48px;
+            font-size: 7px;
         }
 
         .cards-sheet.single-mode .photo-box {
@@ -427,8 +454,13 @@
         }
 
         .qr-box {
-            width: 44px;
-            height: 44px;
+            width: 42px;
+            height: 42px;
+        }
+
+        .cards-sheet.six-mode .qr-box {
+            width: 34px;
+            height: 34px;
         }
 
         .cards-sheet.single-mode .qr-box {
@@ -443,14 +475,21 @@
 
         /* Instructions Box */
         .instructions-box {
-            background: rgba(248, 250, 252, 0.88);
+            background: #f8fafc;
             border-left: 2.5px solid #0066cc;
-            padding: 5px 7px;
+            padding: 4.5px 7px;
             border-radius: 3px;
-            font-size: 8px;
+            font-size: 7.8px;
             color: #334155;
-            line-height: 1.3;
-            margin-bottom: 12px;
+            line-height: 1.28;
+            margin-bottom: 10px;
+        }
+
+        .cards-sheet.six-mode .instructions-box {
+            padding: 3px 5px;
+            font-size: 6.8px;
+            line-height: 1.2;
+            margin-bottom: 5px;
         }
 
         .cards-sheet.single-mode .instructions-box {
@@ -471,8 +510,14 @@
             grid-template-columns: repeat(3, 1fr);
             gap: 8px;
             align-items: end;
-            margin-bottom: 6px;
-            padding-top: 6px;
+            margin-bottom: 5px;
+            padding-top: 5px;
+        }
+
+        .cards-sheet.six-mode .signatures-row {
+            gap: 6px;
+            margin-bottom: 3px;
+            padding-top: 4px;
         }
 
         .cards-sheet.single-mode .signatures-row {
@@ -498,6 +543,11 @@
             min-height: 10px;
         }
 
+        .cards-sheet.six-mode .sign-name {
+            font-size: 6.8px;
+            min-height: 8px;
+        }
+
         .cards-sheet.single-mode .sign-name {
             font-size: 12.5px;
             min-height: 16px;
@@ -509,6 +559,10 @@
             font-weight: 600;
         }
 
+        .cards-sheet.six-mode .sign-title {
+            font-size: 6.5px;
+        }
+
         .cards-sheet.single-mode .sign-title {
             font-size: 11.5px;
         }
@@ -517,10 +571,15 @@
         .card-meta-footer {
             display: flex;
             justify-content: space-between;
-            padding-top: 4px;
+            padding-top: 3.5px;
             border-top: 1px solid #e2e8f0;
             font-size: 7.5px;
             color: #64748b;
+        }
+
+        .cards-sheet.six-mode .card-meta-footer {
+            padding-top: 2px;
+            font-size: 6.5px;
         }
 
         .cards-sheet.single-mode .card-meta-footer {
@@ -528,57 +587,62 @@
             font-size: 11.5px;
         }
 
-        /* Zero Margin A4 Print Rules (Left, Right, Top, Bottom = 0) */
+        /* Zero Top, Left & Right Margin A4 Print Rules */
         @page {
             size: A4 portrait;
-            margin: 0;
+            margin-top: 0;
+            margin-left: 0;
+            margin-right: 0;
+            margin-bottom: 2mm;
         }
 
         @media print {
             html, body {
-                width: 210mm;
-                height: 297mm;
-                margin: 0 !important;
-                padding: 0 !important;
                 background: #ffffff !important;
+                padding: 0 !important;
+                margin: 0 !important;
             }
             .portal-form {
                 display: none !important;
             }
-            .container, .preview-wrapper {
-                width: 100% !important;
-                height: 100% !important;
-                max-width: 100% !important;
-                margin: 0 !important;
-                padding: 0 !important;
+            .container {
                 display: block !important;
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .preview-wrapper {
+                padding: 0 !important;
+                margin: 0 !important;
             }
             .cards-sheet {
-                width: 100% !important;
-                height: 100% !important;
-                display: grid !important;
                 grid-template-columns: repeat(2, 1fr) !important;
-                grid-template-rows: repeat(2, 1fr) !important;
-                gap: 0 !important;
+                gap: 2mm !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .cards-sheet.six-mode {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 1.5mm !important;
             }
             .cards-sheet.single-mode {
                 grid-template-columns: 1fr !important;
-                grid-template-rows: 1fr !important;
+                max-width: 100% !important;
             }
             .admit-card {
                 box-shadow: none !important;
-                border-radius: 0 !important;
                 border: 1px dashed #64748b !important;
-                padding: 12px 14px !important;
+                border-radius: 0 !important;
+                padding: 8px 10px !important;
                 page-break-inside: avoid;
                 break-inside: avoid;
             }
-            .cards-sheet.single-mode .admit-card {
-                border: 1px solid #64748b !important;
-                padding: 28px 32px !important;
+            .cards-sheet.six-mode .admit-card {
+                padding: 5px 8px !important;
             }
-            .watermark-item {
-                color: rgba(11, 37, 89, 0.095) !important;
+            .cards-sheet.single-mode .admit-card {
+                border: 1.5px solid #64748b !important;
+                padding: 24px 28px !important;
             }
         }
 
@@ -586,7 +650,7 @@
             .container {
                 grid-template-columns: 1fr;
             }
-            .cards-sheet {
+            .cards-sheet, .cards-sheet.six-mode {
                 grid-template-columns: 1fr;
             }
         }
@@ -601,6 +665,7 @@
 
         <div class="mode-bar">
             <button type="button" class="mode-btn active" id="btnMode4" onclick="setPrintMode('4up')">4 Cards / A4</button>
+            <button type="button" class="mode-btn" id="btnMode6" onclick="setPrintMode('6up')">6 Cards / A4</button>
             <button type="button" class="mode-btn" id="btnMode1" onclick="setPrintMode('1up')">1 Card / A4</button>
         </div>
 
@@ -609,6 +674,8 @@
             <button type="button" class="slot-btn" onclick="selectSlot(1)">Card 2</button>
             <button type="button" class="slot-btn" onclick="selectSlot(2)">Card 3</button>
             <button type="button" class="slot-btn" onclick="selectSlot(3)">Card 4</button>
+            <button type="button" class="slot-btn hidden-slot" id="slotBtn4" onclick="selectSlot(4)">Card 5</button>
+            <button type="button" class="slot-btn hidden-slot" id="slotBtn5" onclick="selectSlot(5)">Card 6</button>
         </div>
 
         <div class="section-label">1. School Details & Logo</div>
@@ -703,7 +770,7 @@
         </div>
     </div>
 
-    <!-- Right Sheet Preview (4 Cards on A4) -->
+    <!-- Right Sheet Preview (4 / 6 / 1 Cards on A4) -->
     <div class="preview-wrapper">
         <div class="cards-sheet" id="cardsSheet"></div>
     </div>
@@ -718,28 +785,41 @@
         { rollNo: "10114", admNo: "ADM-2026-114", name: "Niraj Mishra", classSec: "Class X — A", dob: "12th March, 2010", father: "Ramesh Mishra", mother: "Sunita Mishra", photo: "" },
         { rollNo: "10115", admNo: "ADM-2026-115", name: "Pooja Verma", classSec: "Class X — A", dob: "04th July, 2010", father: "Mohan Verma", mother: "Kavita Verma", photo: "" },
         { rollNo: "10116", admNo: "ADM-2026-116", name: "Aman Patel", classSec: "Class X — A", dob: "19th August, 2010", father: "Suresh Patel", mother: "Geeta Patel", photo: "" },
-        { rollNo: "10117", admNo: "ADM-2026-117", name: "Riya Sharma", classSec: "Class X — A", dob: "25th January, 2011", father: "Rajesh Sharma", mother: "Anita Sharma", photo: "" }
+        { rollNo: "10117", admNo: "ADM-2026-117", name: "Riya Sharma", classSec: "Class X — A", dob: "25th January, 2011", father: "Rajesh Sharma", mother: "Anita Sharma", photo: "" },
+        { rollNo: "10118", admNo: "ADM-2026-118", name: "Karan Chouhan", classSec: "Class X — A", dob: "10th October, 2010", father: "Dinesh Chouhan", mother: "Rekha Chouhan", photo: "" },
+        { rollNo: "10119", admNo: "ADM-2026-119", name: "Sneha Rathore", classSec: "Class X — A", dob: "14th February, 2011", father: "Mahesh Rathore", mother: "Seema Rathore", photo: "" }
     ];
-
-    function buildWatermarkHtml() {
-        const items = Array.from({ length: 30 }, () => `<div class="watermark-item">TPS</div>`).join("");
-        return `<div class="watermark-layer">${items}</div>`;
-    }
 
     function setPrintMode(mode) {
         printMode = mode;
         const sheet = document.getElementById("cardsSheet");
         const btn4 = document.getElementById("btnMode4");
+        const btn6 = document.getElementById("btnMode6");
         const btn1 = document.getElementById("btnMode1");
+        const slotBtn4 = document.getElementById("slotBtn4");
+        const slotBtn5 = document.getElementById("slotBtn5");
+
+        sheet.classList.remove("single-mode", "six-mode");
+        btn4.classList.remove("active");
+        btn6.classList.remove("active");
+        btn1.classList.remove("active");
 
         if (mode === "1up") {
             sheet.classList.add("single-mode");
             btn1.classList.add("active");
-            btn4.classList.remove("active");
+            slotBtn4.classList.add("hidden-slot");
+            slotBtn5.classList.add("hidden-slot");
+            if (activeSlot > 3) selectSlot(0);
+        } else if (mode === "6up") {
+            sheet.classList.add("six-mode");
+            btn6.classList.add("active");
+            slotBtn4.classList.remove("hidden-slot");
+            slotBtn5.classList.remove("hidden-slot");
         } else {
-            sheet.classList.remove("single-mode");
             btn4.classList.add("active");
-            btn1.classList.remove("active");
+            slotBtn4.classList.add("hidden-slot");
+            slotBtn5.classList.add("hidden-slot");
+            if (activeSlot > 3) selectSlot(0);
         }
         renderSheet();
     }
@@ -823,9 +903,14 @@
         const controller = document.getElementById("inController").value;
         const issueDate = document.getElementById("inIssueDate").value;
 
-        const listToRender = printMode === "1up" ? [students[activeSlot]] : students;
+        let listToRender = students.slice(0, 4);
+        if (printMode === "1up") {
+            listToRender = [students[activeSlot]];
+        } else if (printMode === "6up") {
+            listToRender = students.slice(0, 6);
+        }
+
         const sheet = document.getElementById("cardsSheet");
-        const watermarkHtml = buildWatermarkHtml();
 
         sheet.innerHTML = listToRender.map((s) => {
             const cardId = "AC-2026-" + (s.rollNo || "0000");
@@ -842,66 +927,63 @@
 
             return `
                 <div class="admit-card">
-                    ${watermarkHtml}
-                    <div class="card-content">
-                        <div>
-                            <div class="card-header">
-                                <div class="school-logo-box">${logoHtml}</div>
-                                <div class="school-title-block">
-                                    <div class="school-name">${schoolName}</div>
-                                    <div class="school-sub">${schoolSub}</div>
-                                </div>
-                            </div>
-
-                            <div class="exam-banner">${examBanner}</div>
-
-                            <div class="details-grid">
-                                <div class="student-info">
-                                    <div class="info-row"><div class="info-label">Roll No.</div><div class="info-value bold-blue">${s.rollNo}</div></div>
-                                    <div class="info-row"><div class="info-label">Name</div><div class="info-value bold-blue">${s.name}</div></div>
-                                    <div class="info-row"><div class="info-label">Class / Sec</div><div class="info-value">${s.classSec}</div></div>
-                                    <div class="info-row"><div class="info-label">Adm. No.</div><div class="info-value">${s.admNo}</div></div>
-                                    <div class="info-row"><div class="info-label">Father</div><div class="info-value">${s.father}</div></div>
-                                    <div class="info-row"><div class="info-label">Mother</div><div class="info-value">${s.mother}</div></div>
-                                    <div class="info-row"><div class="info-label">DOB</div><div class="info-value">${s.dob}</div></div>
-                                    <div class="info-row"><div class="info-label">Centre</div><div class="info-value">${centre}</div></div>
-                                    <div class="info-row"><div class="info-label">Reporting</div><div class="info-value">${reporting}</div></div>
-                                </div>
-
-                                <div class="media-col">
-                                    <div class="photo-box">${photoHtml}</div>
-                                    <div class="qr-box"><img src="${qrUrl}" alt="QR Code"></div>
-                                </div>
-                            </div>
-
-                            <div class="instructions-box">
-                                <strong>Instructions:</strong> ${instructions}
+                    <div>
+                        <div class="card-header">
+                            <div class="school-logo-box">${logoHtml}</div>
+                            <div class="school-title-block">
+                                <div class="school-name">${schoolName}</div>
+                                <div class="school-sub">${schoolSub}</div>
                             </div>
                         </div>
 
-                        <div>
-                            <div class="signatures-row">
-                                <div class="signature-block">
-                                    <div class="sign-line"></div>
-                                    <div class="sign-name"></div>
-                                    <div class="sign-title">Parent's Sign</div>
-                                </div>
-                                <div class="signature-block">
-                                    <div class="sign-line"></div>
-                                    <div class="sign-name">${classTeacher}</div>
-                                    <div class="sign-title">Class Teacher</div>
-                                </div>
-                                <div class="signature-block">
-                                    <div class="sign-line"></div>
-                                    <div class="sign-name">${controller}</div>
-                                    <div class="sign-title">Exam Controller</div>
-                                </div>
+                        <div class="exam-banner">${examBanner}</div>
+
+                        <div class="details-grid">
+                            <div class="student-info">
+                                <div class="info-row"><div class="info-label">Roll No.</div><div class="info-value bold-blue">${s.rollNo}</div></div>
+                                <div class="info-row"><div class="info-label">Name</div><div class="info-value bold-blue">${s.name}</div></div>
+                                <div class="info-row"><div class="info-label">Class / Sec</div><div class="info-value">${s.classSec}</div></div>
+                                <div class="info-row"><div class="info-label">Adm. No.</div><div class="info-value">${s.admNo}</div></div>
+                                <div class="info-row"><div class="info-label">Father</div><div class="info-value">${s.father}</div></div>
+                                <div class="info-row"><div class="info-label">Mother</div><div class="info-value">${s.mother}</div></div>
+                                <div class="info-row"><div class="info-label">DOB</div><div class="info-value">${s.dob}</div></div>
+                                <div class="info-row"><div class="info-label">Centre</div><div class="info-value">${centre}</div></div>
+                                <div class="info-row"><div class="info-label">Reporting</div><div class="info-value">${reporting}</div></div>
                             </div>
 
-                            <div class="card-meta-footer">
-                                <div>ID · ${cardId}</div>
-                                <div>Issued · ${issueDate}</div>
+                            <div class="media-col">
+                                <div class="photo-box">${photoHtml}</div>
+                                <div class="qr-box"><img src="${qrUrl}" alt="QR Code"></div>
                             </div>
+                        </div>
+
+                        <div class="instructions-box">
+                            <strong>Instructions:</strong> ${instructions}
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="signatures-row">
+                            <div class="signature-block">
+                                <div class="sign-line"></div>
+                                <div class="sign-name"></div>
+                                <div class="sign-title">Parent's Sign</div>
+                            </div>
+                            <div class="signature-block">
+                                <div class="sign-line"></div>
+                                <div class="sign-name">${classTeacher}</div>
+                                <div class="sign-title">Class Teacher</div>
+                            </div>
+                            <div class="signature-block">
+                                <div class="sign-line"></div>
+                                <div class="sign-name">${controller}</div>
+                                <div class="sign-title">Exam Controller</div>
+                            </div>
+                        </div>
+
+                        <div class="card-meta-footer">
+                            <div>ID · ${cardId}</div>
+                            <div>Issued · ${issueDate}</div>
                         </div>
                     </div>
                 </div>
