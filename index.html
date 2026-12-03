@@ -18,65 +18,112 @@
         body {
             background-color: #f1f5f9;
             color: #1e293b;
-            padding: 20px;
+            padding: 18px;
         }
 
         .container {
-            max-width: 1220px;
+            max-width: 1260px;
             margin: 0 auto;
             display: grid;
-            grid-template-columns: 380px 1fr;
-            gap: 24px;
+            grid-template-columns: 370px 1fr;
+            gap: 22px;
             align-items: start;
         }
 
         /* Left Side: Portal Form */
         .portal-form {
             background: #ffffff;
-            padding: 24px;
+            padding: 20px;
             border-radius: 12px;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
             border: 1px solid #e2e8f0;
         }
 
         .portal-form h2 {
-            font-size: 18px;
+            font-size: 17px;
             font-weight: 700;
             color: #0f172a;
-            margin-bottom: 16px;
-            padding-bottom: 10px;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
             border-bottom: 2px solid #e2e8f0;
         }
 
-        .section-label {
+        .mode-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .mode-btn {
+            padding: 8px;
+            border-radius: 7px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
             font-size: 12px;
+            font-weight: 700;
+            color: #334155;
+            cursor: pointer;
+        }
+
+        .mode-btn.active {
+            background: #0b2559;
+            color: #ffffff;
+            border-color: #0b2559;
+        }
+
+        .slot-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .slot-btn {
+            padding: 7px 4px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #475569;
+            cursor: pointer;
+        }
+
+        .slot-btn.active {
+            background: #0066cc;
+            color: #ffffff;
+            border-color: #0066cc;
+        }
+
+        .section-label {
+            font-size: 11.5px;
             font-weight: 700;
             text-transform: uppercase;
             color: #0284c7;
-            margin: 14px 0 8px;
-            letter-spacing: 0.5px;
+            margin: 11px 0 6px;
+            letter-spacing: 0.4px;
         }
 
         .form-group {
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .form-group label {
             display: block;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 600;
             color: #475569;
-            margin-bottom: 4px;
+            margin-bottom: 3px;
         }
 
         .form-group input, .form-group textarea {
             width: 100%;
-            padding: 8px 10px;
+            padding: 7px 9px;
             border: 1px solid #cbd5e1;
             border-radius: 6px;
-            font-size: 13px;
+            font-size: 12.5px;
             color: #0f172a;
-            transition: border 0.2s;
         }
 
         .form-group input:focus, .form-group textarea:focus {
@@ -87,26 +134,25 @@
         .row-2 {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 10px;
+            gap: 8px;
         }
 
         .btn-group {
             display: grid;
             grid-template-columns: 1fr auto;
-            gap: 10px;
-            margin-top: 16px;
+            gap: 8px;
+            margin-top: 12px;
         }
 
         .btn-print {
             background: #0066cc;
             color: #ffffff;
             border: none;
-            padding: 12px 16px;
+            padding: 11px 14px;
             border-radius: 8px;
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 700;
             cursor: pointer;
-            transition: background 0.2s;
         }
 
         .btn-print:hover {
@@ -117,31 +163,43 @@
             background: #e2e8f0;
             color: #1e293b;
             border: none;
-            padding: 12px 14px;
+            padding: 11px 12px;
             border-radius: 8px;
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 700;
             cursor: pointer;
         }
 
-        .btn-reset:hover {
-            background: #cbd5e1;
+        /* Right Side: Preview Grid */
+        .preview-wrapper {
+            width: 100%;
         }
 
-        /* Right Side: Admit Card Preview */
-        .preview-wrapper {
-            display: flex;
-            justify-content: center;
+        .cards-sheet {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .cards-sheet.single-mode {
+            grid-template-columns: 1fr;
+            max-width: 740px;
+            margin: 0 auto;
         }
 
         .admit-card {
-            width: 100%;
-            max-width: 740px;
             background: #ffffff;
-            padding: 36px 40px;
+            padding: 16px 18px;
             border-radius: 8px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-            border: 1px solid #e2e8f0;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+            border: 1px solid #cbd5e1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .cards-sheet.single-mode .admit-card {
+            padding: 32px 36px;
         }
 
         /* Header with Left Logo */
@@ -149,14 +207,18 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .cards-sheet.single-mode .card-header {
             gap: 18px;
-            margin-bottom: 18px;
-            padding-bottom: 6px;
+            margin-bottom: 16px;
         }
 
         .school-logo-box {
-            width: 68px;
-            height: 68px;
+            width: 38px;
+            height: 38px;
             border-radius: 50%;
             border: 1.5px solid #cbd5e1;
             background: #f8fafc;
@@ -166,16 +228,21 @@
             overflow: hidden;
             flex-shrink: 0;
             color: #64748b;
-            font-size: 11px;
+            font-size: 8.5px;
             font-weight: 700;
-            text-align: center;
+        }
+
+        .cards-sheet.single-mode .school-logo-box {
+            width: 66px;
+            height: 66px;
+            font-size: 11px;
         }
 
         .school-logo-box img {
             width: 100%;
             height: 100%;
             object-fit: contain;
-            padding: 3px;
+            padding: 2px;
         }
 
         .school-title-block {
@@ -183,18 +250,26 @@
         }
 
         .school-name {
-            font-size: 25px;
+            font-size: 13.5px;
             font-weight: 800;
             color: #0b2559;
-            letter-spacing: -0.3px;
-            line-height: 1.2;
+            line-height: 1.15;
+        }
+
+        .cards-sheet.single-mode .school-name {
+            font-size: 24px;
         }
 
         .school-sub {
-            font-size: 12px;
+            font-size: 8.5px;
             color: #64748b;
-            margin-top: 4px;
+            margin-top: 2px;
             font-weight: 500;
+        }
+
+        .cards-sheet.single-mode .school-sub {
+            font-size: 12px;
+            margin-top: 4px;
         }
 
         /* Blue Banner */
@@ -202,20 +277,32 @@
             background: #0066cc;
             color: #ffffff;
             text-align: center;
+            padding: 4.5px 8px;
+            border-radius: 4px;
+            font-size: 9.5px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            margin-bottom: 10px;
+        }
+
+        .cards-sheet.single-mode .exam-banner {
             padding: 9px 16px;
             border-radius: 6px;
             font-size: 14px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            margin-bottom: 24px;
+            margin-bottom: 22px;
         }
 
-        /* Student Info & Photo/QR Section */
+        /* Student Info & Photo/QR */
         .details-grid {
             display: flex;
             justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .cards-sheet.single-mode .details-grid {
             gap: 24px;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
         }
 
         .student-info {
@@ -224,16 +311,26 @@
 
         .info-row {
             display: flex;
-            margin-bottom: 11px;
+            margin-bottom: 3.5px;
+            font-size: 9.8px;
+            line-height: 1.25;
+        }
+
+        .cards-sheet.single-mode .info-row {
+            margin-bottom: 10px;
             font-size: 14px;
             line-height: 1.4;
         }
 
         .info-label {
-            width: 140px;
+            width: 68px;
             color: #64748b;
             font-weight: 500;
             flex-shrink: 0;
+        }
+
+        .cards-sheet.single-mode .info-label {
+            width: 140px;
         }
 
         .info-value {
@@ -246,33 +343,40 @@
             font-weight: 700;
         }
 
-        .divider-space {
-            height: 12px;
-        }
-
         /* Photo & QR Column */
         .media-col {
-            width: 125px;
+            width: 58px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 16px;
+            gap: 6px;
             flex-shrink: 0;
         }
 
+        .cards-sheet.single-mode .media-col {
+            width: 120px;
+            gap: 14px;
+        }
+
         .photo-box {
-            width: 115px;
-            height: 135px;
-            border: 1.5px solid #cbd5e1;
-            border-radius: 6px;
+            width: 54px;
+            height: 64px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
             background: #f8fafc;
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
             color: #94a3b8;
-            font-size: 13px;
+            font-size: 8.5px;
             font-weight: 600;
+        }
+
+        .cards-sheet.single-mode .photo-box {
+            width: 112px;
+            height: 132px;
+            font-size: 13px;
         }
 
         .photo-box img {
@@ -282,11 +386,13 @@
         }
 
         .qr-box {
-            width: 95px;
-            height: 95px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            width: 44px;
+            height: 44px;
+        }
+
+        .cards-sheet.single-mode .qr-box {
+            width: 92px;
+            height: 92px;
         }
 
         .qr-box img {
@@ -297,14 +403,21 @@
         /* Instructions Box */
         .instructions-box {
             background: #f8fafc;
-            border-left: 4px solid #0066cc;
-            padding: 14px 16px;
-            border-radius: 4px;
-            font-size: 12.5px;
+            border-left: 2.5px solid #0066cc;
+            padding: 5px 7px;
+            border-radius: 3px;
+            font-size: 8px;
             color: #334155;
+            line-height: 1.3;
+            margin-bottom: 12px;
+        }
+
+        .cards-sheet.single-mode .instructions-box {
+            border-left-width: 4px;
+            padding: 12px 16px;
+            font-size: 12.5px;
             line-height: 1.5;
-            margin-top: 10px;
-            margin-bottom: 42px;
+            margin-bottom: 36px;
         }
 
         .instructions-box strong {
@@ -315,10 +428,16 @@
         .signatures-row {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 28px;
+            gap: 8px;
             align-items: end;
-            margin-bottom: 22px;
-            padding-top: 14px;
+            margin-bottom: 6px;
+            padding-top: 6px;
+        }
+
+        .cards-sheet.single-mode .signatures-row {
+            gap: 24px;
+            margin-bottom: 18px;
+            padding-top: 12px;
         }
 
         .signature-block {
@@ -326,39 +445,52 @@
         }
 
         .sign-line {
-            border-top: 1.5px solid #334155;
-            margin-bottom: 6px;
+            border-top: 1px solid #334155;
+            margin-bottom: 2px;
             width: 100%;
         }
 
         .sign-name {
-            font-size: 12.5px;
+            font-size: 8px;
             font-weight: 700;
             color: #0f172a;
+            min-height: 10px;
+        }
+
+        .cards-sheet.single-mode .sign-name {
+            font-size: 12.5px;
             min-height: 16px;
         }
 
         .sign-title {
-            font-size: 11.5px;
+            font-size: 7.5px;
             color: #64748b;
             font-weight: 600;
+        }
+
+        .cards-sheet.single-mode .sign-title {
+            font-size: 11.5px;
         }
 
         /* Bottom Meta Strip */
         .card-meta-footer {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            padding-top: 12px;
+            padding-top: 4px;
             border-top: 1px solid #e2e8f0;
-            font-size: 11.5px;
+            font-size: 7.5px;
             color: #64748b;
         }
 
-        /* Print Styles */
+        .cards-sheet.single-mode .card-meta-footer {
+            padding-top: 10px;
+            font-size: 11.5px;
+        }
+
+        /* A4 Print Rules */
         @page {
             size: A4 portrait;
-            margin: 10mm;
+            margin: 6mm;
         }
 
         @media print {
@@ -373,16 +505,24 @@
                 display: block !important;
                 max-width: 100% !important;
             }
-            .preview-wrapper {
-                display: block !important;
+            .cards-sheet {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 6mm !important;
+            }
+            .cards-sheet.single-mode {
+                grid-template-columns: 1fr !important;
+                max-width: 100% !important;
             }
             .admit-card {
                 box-shadow: none !important;
-                border: 1.5px solid #94a3b8 !important;
-                max-width: 100% !important;
-                padding: 28px 32px !important;
-                margin: 0 auto !important;
+                border: 1px dashed #64748b !important;
+                padding: 9px 11px !important;
                 page-break-inside: avoid;
+                break-inside: avoid;
+            }
+            .cards-sheet.single-mode .admit-card {
+                border: 1.5px solid #64748b !important;
+                padding: 26px 30px !important;
             }
         }
 
@@ -390,12 +530,8 @@
             .container {
                 grid-template-columns: 1fr;
             }
-            .card-header {
-                flex-direction: column;
-                text-align: center;
-            }
-            .school-title-block {
-                text-align: center;
+            .cards-sheet {
+                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -407,258 +543,309 @@
     <div class="portal-form">
         <h2>Admit Card Portal</h2>
 
+        <div class="mode-bar">
+            <button type="button" class="mode-btn active" id="btnMode4" onclick="setPrintMode('4up')">4 Cards / A4</button>
+            <button type="button" class="mode-btn" id="btnMode1" onclick="setPrintMode('1up')">1 Card / A4</button>
+        </div>
+
+        <div class="slot-bar" id="slotBar">
+            <button type="button" class="slot-btn active" onclick="selectSlot(0)">Card 1</button>
+            <button type="button" class="slot-btn" onclick="selectSlot(1)">Card 2</button>
+            <button type="button" class="slot-btn" onclick="selectSlot(2)">Card 3</button>
+            <button type="button" class="slot-btn" onclick="selectSlot(3)">Card 4</button>
+        </div>
+
         <div class="section-label">1. School Details & Logo</div>
         <div class="form-group">
             <label>Upload School Logo</label>
-            <input type="file" id="inSchoolLogo" accept="image/*" onchange="previewImage(event, 'outLogoBox', 'School Logo')">
+            <input type="file" id="inSchoolLogo" accept="image/*" onchange="handleLogoUpload(event)">
         </div>
         <div class="form-group">
             <label>School Name</label>
-            <input type="text" id="inSchoolName" value="Telent Public School, Ambua" oninput="updateCard()">
+            <input type="text" id="inSchoolName" value="Telent Public School, Ambua" oninput="syncSharedAndRender()">
         </div>
         <div class="form-group">
             <label>Address & Affiliation Info</label>
-            <input type="text" id="inSchoolSub" value="Ambua · Dist. Alirajpur · MP Board / CBSE Affiliated" oninput="updateCard()">
+            <input type="text" id="inSchoolSub" value="Ambua · Dist. Alirajpur · MP Board / CBSE Affiliated" oninput="syncSharedAndRender()">
         </div>
         <div class="form-group">
             <label>Exam Banner Title</label>
-            <input type="text" id="inExamBanner" value="ADMIT CARD · Annual Examination 2026-27" oninput="updateCard()">
+            <input type="text" id="inExamBanner" value="ADMIT CARD · Annual Examination 2026-27" oninput="syncSharedAndRender()">
         </div>
 
-        <div class="section-label">2. Student Details</div>
+        <div class="section-label">2. Student Details (Active Slot)</div>
         <div class="row-2">
             <div class="form-group">
                 <label>Roll No.</label>
-                <input type="text" id="inRollNo" value="10114" oninput="updateCard()">
+                <input type="text" id="inRollNo" oninput="syncCurrentSlotAndRender()">
             </div>
             <div class="form-group">
                 <label>Admission No.</label>
-                <input type="text" id="inAdmNo" value="ADM-2026-114" oninput="updateCard()">
+                <input type="text" id="inAdmNo" oninput="syncCurrentSlotAndRender()">
             </div>
         </div>
         <div class="form-group">
             <label>Student Name</label>
-            <input type="text" id="inStudentName" value="Niraj Mishra" oninput="updateCard()">
+            <input type="text" id="inStudentName" oninput="syncCurrentSlotAndRender()">
         </div>
         <div class="row-2">
             <div class="form-group">
                 <label>Class / Sec</label>
-                <input type="text" id="inClassSec" value="Class X — A" oninput="updateCard()">
+                <input type="text" id="inClassSec" oninput="syncCurrentSlotAndRender()">
             </div>
             <div class="form-group">
                 <label>Date of Birth</label>
-                <input type="text" id="inDob" value="12th March, 2010" oninput="updateCard()">
+                <input type="text" id="inDob" oninput="syncCurrentSlotAndRender()">
             </div>
         </div>
         <div class="row-2">
             <div class="form-group">
                 <label>Father's Name</label>
-                <input type="text" id="inFather" value="Ramesh Mishra" oninput="updateCard()">
+                <input type="text" id="inFather" oninput="syncCurrentSlotAndRender()">
             </div>
             <div class="form-group">
                 <label>Mother's Name</label>
-                <input type="text" id="inMother" value="Sunita Mishra" oninput="updateCard()">
+                <input type="text" id="inMother" oninput="syncCurrentSlotAndRender()">
             </div>
         </div>
         <div class="form-group">
             <label>Student Photo</label>
-            <input type="file" id="inPhoto" accept="image/*" onchange="previewImage(event, 'outPhotoBox', 'Student Photo')">
+            <input type="file" id="inPhoto" accept="image/*" onchange="handlePhotoUpload(event)">
         </div>
 
         <div class="section-label">3. Exam Centre & Signatures</div>
         <div class="form-group">
             <label>Exam Centre</label>
-            <input type="text" id="inCentre" value="Telent Public School, Main Campus, Ambua" oninput="updateCard()">
+            <input type="text" id="inCentre" value="Telent Public School, Main Campus, Ambua" oninput="syncSharedAndRender()">
         </div>
         <div class="form-group">
             <label>Reporting Time</label>
-            <input type="text" id="inReporting" value="9:30 AM (30 min before exam)" oninput="updateCard()">
+            <input type="text" id="inReporting" value="9:30 AM (30 min before exam)" oninput="syncSharedAndRender()">
         </div>
         <div class="form-group">
             <label>Instructions</label>
-            <textarea id="inInstructions" rows="2" oninput="updateCard()">Carry this admit card and a valid school ID on every exam day. Reach the centre 30 minutes early. Electronic devices are not permitted.</textarea>
+            <textarea id="inInstructions" rows="2" oninput="syncSharedAndRender()">Carry this admit card and a valid school ID on every exam day. Reach the centre 30 minutes early. Electronic devices are not permitted.</textarea>
         </div>
         <div class="row-2">
             <div class="form-group">
-                <label>Class Teacher Name</label>
-                <input type="text" id="inClassTeacher" value="" placeholder="Optional" oninput="updateCard()">
+                <label>Class Teacher</label>
+                <input type="text" id="inClassTeacher" placeholder="Optional" oninput="syncSharedAndRender()">
             </div>
             <div class="form-group">
-                <label>Exam Controller Name</label>
-                <input type="text" id="inController" value="Dr. S. K. Verma" oninput="updateCard()">
+                <label>Exam Controller</label>
+                <input type="text" id="inController" value="Dr. S. K. Verma" oninput="syncSharedAndRender()">
             </div>
         </div>
         <div class="form-group">
             <label>Issue Date</label>
-            <input type="text" id="inIssueDate" value="20th February, 2026" oninput="updateCard()">
+            <input type="text" id="inIssueDate" value="20th February, 2026" oninput="syncSharedAndRender()">
         </div>
 
         <div class="btn-group">
-            <button class="btn-print" onclick="window.print()">🖨️ Print Admit Card</button>
-            <button class="btn-reset" type="button" onclick="clearStudentFields()">Clear</button>
+            <button class="btn-print" onclick="window.print()">🖨️ Print A4 Sheet</button>
+            <button class="btn-reset" type="button" onclick="clearCurrentSlot()">Clear</button>
         </div>
     </div>
 
-    <!-- Right Admit Card Preview -->
+    <!-- Right Sheet Preview (4 Cards on A4) -->
     <div class="preview-wrapper">
-        <div class="admit-card" id="admitCard">
-            <!-- School Header with Left Logo -->
-            <div class="card-header">
-                <div class="school-logo-box" id="outLogoBox">LOGO</div>
-                <div class="school-title-block">
-                    <div class="school-name" id="outSchoolName">Telent Public School, Ambua</div>
-                    <div class="school-sub" id="outSchoolSub">Ambua · Dist. Alirajpur · MP Board / CBSE Affiliated</div>
-                </div>
-            </div>
-
-            <!-- Blue Banner -->
-            <div class="exam-banner" id="outExamBanner">
-                ADMIT CARD · Annual Examination 2026-27
-            </div>
-
-            <!-- Main Details & Photo/QR -->
-            <div class="details-grid">
-                <div class="student-info">
-                    <div class="info-row">
-                        <div class="info-label">Roll No.</div>
-                        <div class="info-value bold-blue" id="outRollNo">10114</div>
-                    </div>
-                    <div class="info-row">
-                        <div class="info-label">Name</div>
-                        <div class="info-value bold-blue" id="outStudentName">Niraj Mishra</div>
-                    </div>
-                    <div class="info-row">
-                        <div class="info-label">Class / Sec</div>
-                        <div class="info-value" id="outClassSec">Class X — A</div>
-                    </div>
-                    <div class="info-row">
-                        <div class="info-label">Admission No.</div>
-                        <div class="info-value" id="outAdmNo">ADM-2026-114</div>
-                    </div>
-                    <div class="info-row">
-                        <div class="info-label">Father</div>
-                        <div class="info-value" id="outFather">Ramesh Mishra</div>
-                    </div>
-                    <div class="info-row">
-                        <div class="info-label">Mother</div>
-                        <div class="info-value" id="outMother">Sunita Mishra</div>
-                    </div>
-                    <div class="info-row">
-                        <div class="info-label">Date of Birth</div>
-                        <div class="info-value" id="outDob">12th March, 2010</div>
-                    </div>
-
-                    <div class="divider-space"></div>
-
-                    <div class="info-row">
-                        <div class="info-label">Exam Centre</div>
-                        <div class="info-value" id="outCentre">Telent Public School, Main Campus, Ambua</div>
-                    </div>
-                    <div class="info-row">
-                        <div class="info-label">Reporting</div>
-                        <div class="info-value" id="outReporting">9:30 AM (30 min before exam)</div>
-                    </div>
-                </div>
-
-                <!-- Right Column: Photo + QR -->
-                <div class="media-col">
-                    <div class="photo-box" id="outPhotoBox">Photo</div>
-                    <div class="qr-box">
-                        <img id="outQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=Roll:10114|Name:Niraj%20Mishra" alt="QR Code">
-                    </div>
-                </div>
-            </div>
-
-            <!-- Instructions Box -->
-            <div class="instructions-box">
-                <strong>Instructions:</strong> <span id="outInstructions">Carry this admit card and a valid school ID on every exam day. Reach the centre 30 minutes early. Electronic devices are not permitted.</span>
-            </div>
-
-            <!-- 3 Signatures Section -->
-            <div class="signatures-row">
-                <div class="signature-block">
-                    <div class="sign-line"></div>
-                    <div class="sign-name"></div>
-                    <div class="sign-title">Parent's Signature</div>
-                </div>
-
-                <div class="signature-block">
-                    <div class="sign-line"></div>
-                    <div class="sign-name" id="outClassTeacher"></div>
-                    <div class="sign-title">Class Teacher</div>
-                </div>
-
-                <div class="signature-block">
-                    <div class="sign-line"></div>
-                    <div class="sign-name" id="outController">Dr. S. K. Verma</div>
-                    <div class="sign-title">Examination Controller</div>
-                </div>
-            </div>
-
-            <!-- Card ID & Issue Date Footer -->
-            <div class="card-meta-footer">
-                <div>Admit Card ID · <span id="outCardId">AC-2026-10114</span></div>
-                <div>Issued · <span id="outIssueDate">20th February, 2026</span></div>
-            </div>
-        </div>
+        <div class="cards-sheet" id="cardsSheet"></div>
     </div>
 </div>
 
 <script>
-    function updateCard() {
-        const schoolName = document.getElementById('inSchoolName').value;
-        const rollNo = document.getElementById('inRollNo').value;
-        const studentName = document.getElementById('inStudentName').value;
-        const admNo = document.getElementById('inAdmNo').value;
+    let activeSlot = 0;
+    let schoolLogoDataUrl = "";
+    let printMode = "4up";
 
-        document.getElementById('outSchoolName').innerText = schoolName;
-        document.getElementById('outSchoolSub').innerText = document.getElementById('inSchoolSub').value;
-        document.getElementById('outExamBanner').innerText = document.getElementById('inExamBanner').value;
+    const students = [
+        { rollNo: "10114", admNo: "ADM-2026-114", name: "Niraj Mishra", classSec: "Class X — A", dob: "12th March, 2010", father: "Ramesh Mishra", mother: "Sunita Mishra", photo: "" },
+        { rollNo: "10115", admNo: "ADM-2026-115", name: "Pooja Verma", classSec: "Class X — A", dob: "04th July, 2010", father: "Mohan Verma", mother: "Kavita Verma", photo: "" },
+        { rollNo: "10116", admNo: "ADM-2026-116", name: "Aman Patel", classSec: "Class X — A", dob: "19th August, 2010", father: "Suresh Patel", mother: "Geeta Patel", photo: "" },
+        { rollNo: "10117", admNo: "ADM-2026-117", name: "Riya Sharma", classSec: "Class X — A", dob: "25th January, 2011", father: "Rajesh Sharma", mother: "Anita Sharma", photo: "" }
+    ];
 
-        document.getElementById('outRollNo').innerText = rollNo;
-        document.getElementById('outStudentName').innerText = studentName;
-        document.getElementById('outClassSec').innerText = document.getElementById('inClassSec').value;
-        document.getElementById('outAdmNo').innerText = admNo;
-        document.getElementById('outFather').innerText = document.getElementById('inFather').value;
-        document.getElementById('outMother').innerText = document.getElementById('inMother').value;
-        document.getElementById('outDob').innerText = document.getElementById('inDob').value;
+    function setPrintMode(mode) {
+        printMode = mode;
+        const sheet = document.getElementById("cardsSheet");
+        const btn4 = document.getElementById("btnMode4");
+        const btn1 = document.getElementById("btnMode1");
 
-        document.getElementById('outCentre').innerText = document.getElementById('inCentre').value;
-        document.getElementById('outReporting').innerText = document.getElementById('inReporting').value;
-        document.getElementById('outInstructions').innerText = document.getElementById('inInstructions').value;
-
-        document.getElementById('outClassTeacher').innerText = document.getElementById('inClassTeacher').value;
-        document.getElementById('outController').innerText = document.getElementById('inController').value;
-        document.getElementById('outIssueDate').innerText = document.getElementById('inIssueDate').value;
-        document.getElementById('outCardId').innerText = "AC-2026-" + rollNo;
-
-        const qrData = encodeURIComponent(`School: ${schoolName} | Roll: ${rollNo} | Name: ${studentName} | Adm: ${admNo}`);
-        document.getElementById('outQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${qrData}`;
-    }
-
-    function previewImage(event, targetId, altText) {
-        const reader = new FileReader();
-        reader.onload = function() {
-            const box = document.getElementById(targetId);
-            box.innerHTML = `<img src="${reader.result}" alt="${altText}">`;
-        };
-        if (event.target.files[0]) {
-            reader.readAsDataURL(event.target.files[0]);
+        if (mode === "1up") {
+            sheet.classList.add("single-mode");
+            btn1.classList.add("active");
+            btn4.classList.remove("active");
+        } else {
+            sheet.classList.remove("single-mode");
+            btn4.classList.add("active");
+            btn1.classList.remove("active");
         }
+        renderSheet();
     }
 
-    function clearStudentFields() {
-        document.getElementById('inRollNo').value = '';
-        document.getElementById('inAdmNo').value = '';
-        document.getElementById('inStudentName').value = '';
-        document.getElementById('inClassSec').value = '';
-        document.getElementById('inDob').value = '';
-        document.getElementById('inFather').value = '';
-        document.getElementById('inMother').value = '';
-        document.getElementById('inPhoto').value = '';
-        document.getElementById('outPhotoBox').innerHTML = 'Photo';
-        updateCard();
+    function selectSlot(index) {
+        activeSlot = index;
+        document.querySelectorAll(".slot-btn").forEach((btn, idx) => {
+            btn.classList.toggle("active", idx === index);
+        });
+        loadSlotToForm(index);
+        renderSheet();
     }
+
+    function loadSlotToForm(index) {
+        const s = students[index];
+        document.getElementById("inRollNo").value = s.rollNo;
+        document.getElementById("inAdmNo").value = s.admNo;
+        document.getElementById("inStudentName").value = s.name;
+        document.getElementById("inClassSec").value = s.classSec;
+        document.getElementById("inDob").value = s.dob;
+        document.getElementById("inFather").value = s.father;
+        document.getElementById("inMother").value = s.mother;
+        document.getElementById("inPhoto").value = "";
+    }
+
+    function syncCurrentSlotAndRender() {
+        const s = students[activeSlot];
+        s.rollNo = document.getElementById("inRollNo").value;
+        s.admNo = document.getElementById("inAdmNo").value;
+        s.name = document.getElementById("inStudentName").value;
+        s.classSec = document.getElementById("inClassSec").value;
+        s.dob = document.getElementById("inDob").value;
+        s.father = document.getElementById("inFather").value;
+        s.mother = document.getElementById("inMother").value;
+        renderSheet();
+    }
+
+    function syncSharedAndRender() {
+        renderSheet();
+    }
+
+    function handleLogoUpload(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+            schoolLogoDataUrl = reader.result;
+            renderSheet();
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function handlePhotoUpload(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+            students[activeSlot].photo = reader.result;
+            renderSheet();
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function clearCurrentSlot() {
+        students[activeSlot] = {
+            rollNo: "", admNo: "", name: "", classSec: "",
+            dob: "", father: "", mother: "", photo: ""
+        };
+        loadSlotToForm(activeSlot);
+        renderSheet();
+    }
+
+    function renderSheet() {
+        const schoolName = document.getElementById("inSchoolName").value;
+        const schoolSub = document.getElementById("inSchoolSub").value;
+        const examBanner = document.getElementById("inExamBanner").value;
+        const centre = document.getElementById("inCentre").value;
+        const reporting = document.getElementById("inReporting").value;
+        const instructions = document.getElementById("inInstructions").value;
+        const classTeacher = document.getElementById("inClassTeacher").value;
+        const controller = document.getElementById("inController").value;
+        const issueDate = document.getElementById("inIssueDate").value;
+
+        const listToRender = printMode === "1up" ? [students[activeSlot]] : students;
+        const sheet = document.getElementById("cardsSheet");
+
+        sheet.innerHTML = listToRender.map((s) => {
+            const cardId = "AC-2026-" + (s.rollNo || "0000");
+            const qrData = encodeURIComponent(`School: ${schoolName} | Roll: ${s.rollNo} | Name: ${s.name} | Adm: ${s.admNo}`);
+            const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=${qrData}`;
+
+            const logoHtml = schoolLogoDataUrl
+                ? `<img src="${schoolLogoDataUrl}" alt="School Logo">`
+                : `LOGO`;
+
+            const photoHtml = s.photo
+                ? `<img src="${s.photo}" alt="Student Photo">`
+                : `Photo`;
+
+            return `
+                <div class="admit-card">
+                    <div>
+                        <div class="card-header">
+                            <div class="school-logo-box">${logoHtml}</div>
+                            <div class="school-title-block">
+                                <div class="school-name">${schoolName}</div>
+                                <div class="school-sub">${schoolSub}</div>
+                            </div>
+                        </div>
+
+                        <div class="exam-banner">${examBanner}</div>
+
+                        <div class="details-grid">
+                            <div class="student-info">
+                                <div class="info-row"><div class="info-label">Roll No.</div><div class="info-value bold-blue">${s.rollNo}</div></div>
+                                <div class="info-row"><div class="info-label">Name</div><div class="info-value bold-blue">${s.name}</div></div>
+                                <div class="info-row"><div class="info-label">Class / Sec</div><div class="info-value">${s.classSec}</div></div>
+                                <div class="info-row"><div class="info-label">Adm. No.</div><div class="info-value">${s.admNo}</div></div>
+                                <div class="info-row"><div class="info-label">Father</div><div class="info-value">${s.father}</div></div>
+                                <div class="info-row"><div class="info-label">Mother</div><div class="info-value">${s.mother}</div></div>
+                                <div class="info-row"><div class="info-label">DOB</div><div class="info-value">${s.dob}</div></div>
+                                <div class="info-row"><div class="info-label">Centre</div><div class="info-value">${centre}</div></div>
+                                <div class="info-row"><div class="info-label">Reporting</div><div class="info-value">${reporting}</div></div>
+                            </div>
+
+                            <div class="media-col">
+                                <div class="photo-box">${photoHtml}</div>
+                                <div class="qr-box"><img src="${qrUrl}" alt="QR Code"></div>
+                            </div>
+                        </div>
+
+                        <div class="instructions-box">
+                            <strong>Instructions:</strong> ${instructions}
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="signatures-row">
+                            <div class="signature-block">
+                                <div class="sign-line"></div>
+                                <div class="sign-name"></div>
+                                <div class="sign-title">Parent's Sign</div>
+                            </div>
+                            <div class="signature-block">
+                                <div class="sign-line"></div>
+                                <div class="sign-name">${classTeacher}</div>
+                                <div class="sign-title">Class Teacher</div>
+                            </div>
+                            <div class="signature-block">
+                                <div class="sign-line"></div>
+                                <div class="sign-name">${controller}</div>
+                                <div class="sign-title">Exam Controller</div>
+                            </div>
+                        </div>
+
+                        <div class="card-meta-footer">
+                            <div>ID · ${cardId}</div>
+                            <div>Issued · ${issueDate}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    loadSlotToForm(0);
+    renderSheet();
 </script>
 
 </body>
