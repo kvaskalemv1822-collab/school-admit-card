@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Admit Card Generator Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: #1e293b;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1220px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        /* Left Side: Portal Form */
+        .portal-form {
+            background: #ffffff;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .portal-form h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .section-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #0284c7;
+            margin: 14px 0 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group {
+            margin-bottom: 10px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 4px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #0f172a;
+            transition: border 0.2s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #0066cc;
+        }
+
+        .row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .btn-print {
+            background: #0066cc;
+            color: #ffffff;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-print:hover {
+            background: #0052a3;
+        }
+
+        .btn-reset {
+            background: #e2e8f0;
+            color: #1e293b;
+            border: none;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-reset:hover {
+            background: #cbd5e1;
+        }
+
+        /* Right Side: Admit Card Preview */
+        .preview-wrapper {
+            display: flex;
+            justify-content: center;
+        }
+
+        .admit-card {
+            width: 100%;
+            max-width: 740px;
+            background: #ffffff;
+            padding: 36px 40px;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Header with Left Logo */
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            margin-bottom: 18px;
+            padding-bottom: 6px;
+        }
+
+        .school-logo-box {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+            color: #64748b;
+            font-size: 11px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .school-logo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 3px;
+        }
+
+        .school-title-block {
+            text-align: left;
+        }
+
+        .school-name {
+            font-size: 25px;
+            font-weight: 800;
+            color: #0b2559;
+            letter-spacing: -0.3px;
+            line-height: 1.2;
+        }
+
+        .school-sub {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        /* Blue Banner */
+        .exam-banner {
+            background: #0066cc;
+            color: #ffffff;
+            text-align: center;
+            padding: 9px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 24px;
+        }
+
+        /* Student Info & Photo/QR Section */
+        .details-grid {
+            display: flex;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .student-info {
+            flex: 1;
+        }
+
+        .info-row {
+            display: flex;
+            margin-bottom: 11px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .info-label {
+            width: 140px;
+            color: #64748b;
+            font-weight: 500;
+            flex-shrink: 0;
+        }
+
+        .info-value {
+            color: #0f172a;
+            font-weight: 500;
+        }
+
+        .info-value.bold-blue {
+            color: #0b2559;
+            font-weight: 700;
+        }
+
+        .divider-space {
+            height: 12px;
+        }
+
+        /* Photo & QR Column */
+        .media-col {
+            width: 125px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            flex-shrink: 0;
+        }
+
+        .photo-box {
+            width: 115px;
+            height: 135px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 6px;
+            background: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: #94a3b8;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .qr-box {
+            width: 95px;
+            height: 95px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qr-box img {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Instructions Box */
+        .instructions-box {
+            background: #f8fafc;
+            border-left: 4px solid #0066cc;
+            padding: 14px 16px;
+            border-radius: 4px;
+            font-size: 12.5px;
+            color: #334155;
+            line-height: 1.5;
+            margin-top: 10px;
+            margin-bottom: 42px;
+        }
+
+        .instructions-box strong {
+            color: #0b2559;
+        }
+
+        /* 3 Signatures Row */
+        .signatures-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            align-items: end;
+            margin-bottom: 22px;
+            padding-top: 14px;
+        }
+
+        .signature-block {
+            text-align: center;
+        }
+
+        .sign-line {
+            border-top: 1.5px solid #334155;
+            margin-bottom: 6px;
+            width: 100%;
+        }
+
+        .sign-name {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #0f172a;
+            min-height: 16px;
+        }
+
+        .sign-title {
+            font-size: 11.5px;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        /* Bottom Meta Strip */
+        .card-meta-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 12px;
+            border-top: 1px solid #e2e8f0;
+            font-size: 11.5px;
+            color: #64748b;
+        }
+
+        /* Print Styles */
+        @page {
+            size: A4 portrait;
+            margin: 10mm;
+        }
+
+        @media print {
+            body {
+                background: #ffffff !important;
+                padding: 0 !important;
+            }
+            .portal-form {
+                display: none !important;
+            }
+            .container {
+                display: block !important;
+                max-width: 100% !important;
+            }
+            .preview-wrapper {
+                display: block !important;
+            }
+            .admit-card {
+                box-shadow: none !important;
+                border: 1.5px solid #94a3b8 !important;
+                max-width: 100% !important;
+                padding: 28px 32px !important;
+                margin: 0 auto !important;
+                page-break-inside: avoid;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            .card-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .school-title-block {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Left Portal Input Panel -->
+    <div class="portal-form">
+        <h2>Admit Card Portal</h2>
+
+        <div class="section-label">1. School Details & Logo</div>
+        <div class="form-group">
+            <label>Upload School Logo</label>
+            <input type="file" id="inSchoolLogo" accept="image/*" onchange="previewImage(event, 'outLogoBox', 'School Logo')">
+        </div>
+        <div class="form-group">
+            <label>School Name</label>
+            <input type="text" id="inSchoolName" value="Telent Public School, Ambua" oninput="updateCard()">
+        </div>
+        <div class="form-group">
+            <label>Address & Affiliation Info</label>
+            <input type="text" id="inSchoolSub" value="Ambua · Dist. Alirajpur · MP Board / CBSE Affiliated" oninput="updateCard()">
+        </div>
+        <div class="form-group">
+            <label>Exam Banner Title</label>
+            <input type="text" id="inExamBanner" value="ADMIT CARD · Annual Examination 2026-27" oninput="updateCard()">
+        </div>
+
+        <div class="section-label">2. Student Details</div>
+        <div class="row-2">
+            <div class="form-group">
+                <label>Roll No.</label>
+                <input type="text" id="inRollNo" value="10114" oninput="updateCard()">
+            </div>
+            <div class="form-group">
+                <label>Admission No.</label>
+                <input type="text" id="inAdmNo" value="ADM-2026-114" oninput="updateCard()">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Student Name</label>
+            <input type="text" id="inStudentName" value="Niraj Mishra" oninput="updateCard()">
+        </div>
+        <div class="row-2">
+            <div class="form-group">
+                <label>Class / Sec</label>
+                <input type="text" id="inClassSec" value="Class X — A" oninput="updateCard()">
+            </div>
+            <div class="form-group">
+                <label>Date of Birth</label>
+                <input type="text" id="inDob" value="12th March, 2010" oninput="updateCard()">
+            </div>
+        </div>
+        <div class="row-2">
+            <div class="form-group">
+                <label>Father's Name</label>
+                <input type="text" id="inFather" value="Ramesh Mishra" oninput="updateCard()">
+            </div>
+            <div class="form-group">
+                <label>Mother's Name</label>
+                <input type="text" id="inMother" value="Sunita Mishra" oninput="updateCard()">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Student Photo</label>
+            <input type="file" id="inPhoto" accept="image/*" onchange="previewImage(event, 'outPhotoBox', 'Student Photo')">
+        </div>
+
+        <div class="section-label">3. Exam Centre & Signatures</div>
+        <div class="form-group">
+            <label>Exam Centre</label>
+            <input type="text" id="inCentre" value="Telent Public School, Main Campus, Ambua" oninput="updateCard()">
+        </div>
+        <div class="form-group">
+            <label>Reporting Time</label>
+            <input type="text" id="inReporting" value="9:30 AM (30 min before exam)" oninput="updateCard()">
+        </div>
+        <div class="form-group">
+            <label>Instructions</label>
+            <textarea id="inInstructions" rows="2" oninput="updateCard()">Carry this admit card and a valid school ID on every exam day. Reach the centre 30 minutes early. Electronic devices are not permitted.</textarea>
+        </div>
+        <div class="row-2">
+            <div class="form-group">
+                <label>Class Teacher Name</label>
+                <input type="text" id="inClassTeacher" value="" placeholder="Optional" oninput="updateCard()">
+            </div>
+            <div class="form-group">
+                <label>Exam Controller Name</label>
+                <input type="text" id="inController" value="Dr. S. K. Verma" oninput="updateCard()">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Issue Date</label>
+            <input type="text" id="inIssueDate" value="20th February, 2026" oninput="updateCard()">
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-print" onclick="window.print()">🖨️ Print Admit Card</button>
+            <button class="btn-reset" type="button" onclick="clearStudentFields()">Clear</button>
+        </div>
+    </div>
+
+    <!-- Right Admit Card Preview -->
+    <div class="preview-wrapper">
+        <div class="admit-card" id="admitCard">
+            <!-- School Header with Left Logo -->
+            <div class="card-header">
+                <div class="school-logo-box" id="outLogoBox">LOGO</div>
+                <div class="school-title-block">
+                    <div class="school-name" id="outSchoolName">Telent Public School, Ambua</div>
+                    <div class="school-sub" id="outSchoolSub">Ambua · Dist. Alirajpur · MP Board / CBSE Affiliated</div>
+                </div>
+            </div>
+
+            <!-- Blue Banner -->
+            <div class="exam-banner" id="outExamBanner">
+                ADMIT CARD · Annual Examination 2026-27
+            </div>
+
+            <!-- Main Details & Photo/QR -->
+            <div class="details-grid">
+                <div class="student-info">
+                    <div class="info-row">
+                        <div class="info-label">Roll No.</div>
+                        <div class="info-value bold-blue" id="outRollNo">10114</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Name</div>
+                        <div class="info-value bold-blue" id="outStudentName">Niraj Mishra</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Class / Sec</div>
+                        <div class="info-value" id="outClassSec">Class X — A</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Admission No.</div>
+                        <div class="info-value" id="outAdmNo">ADM-2026-114</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Father</div>
+                        <div class="info-value" id="outFather">Ramesh Mishra</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Mother</div>
+                        <div class="info-value" id="outMother">Sunita Mishra</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Date of Birth</div>
+                        <div class="info-value" id="outDob">12th March, 2010</div>
+                    </div>
+
+                    <div class="divider-space"></div>
+
+                    <div class="info-row">
+                        <div class="info-label">Exam Centre</div>
+                        <div class="info-value" id="outCentre">Telent Public School, Main Campus, Ambua</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Reporting</div>
+                        <div class="info-value" id="outReporting">9:30 AM (30 min before exam)</div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Photo + QR -->
+                <div class="media-col">
+                    <div class="photo-box" id="outPhotoBox">Photo</div>
+                    <div class="qr-box">
+                        <img id="outQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=Roll:10114|Name:Niraj%20Mishra" alt="QR Code">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instructions Box -->
+            <div class="instructions-box">
+                <strong>Instructions:</strong> <span id="outInstructions">Carry this admit card and a valid school ID on every exam day. Reach the centre 30 minutes early. Electronic devices are not permitted.</span>
+            </div>
+
+            <!-- 3 Signatures Section -->
+            <div class="signatures-row">
+                <div class="signature-block">
+                    <div class="sign-line"></div>
+                    <div class="sign-name"></div>
+                    <div class="sign-title">Parent's Signature</div>
+                </div>
+
+                <div class="signature-block">
+                    <div class="sign-line"></div>
+                    <div class="sign-name" id="outClassTeacher"></div>
+                    <div class="sign-title">Class Teacher</div>
+                </div>
+
+                <div class="signature-block">
+                    <div class="sign-line"></div>
+                    <div class="sign-name" id="outController">Dr. S. K. Verma</div>
+                    <div class="sign-title">Examination Controller</div>
+                </div>
+            </div>
+
+            <!-- Card ID & Issue Date Footer -->
+            <div class="card-meta-footer">
+                <div>Admit Card ID · <span id="outCardId">AC-2026-10114</span></div>
+                <div>Issued · <span id="outIssueDate">20th February, 2026</span></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function updateCard() {
+        const schoolName = document.getElementById('inSchoolName').value;
+        const rollNo = document.getElementById('inRollNo').value;
+        const studentName = document.getElementById('inStudentName').value;
+        const admNo = document.getElementById('inAdmNo').value;
+
+        document.getElementById('outSchoolName').innerText = schoolName;
+        document.getElementById('outSchoolSub').innerText = document.getElementById('inSchoolSub').value;
+        document.getElementById('outExamBanner').innerText = document.getElementById('inExamBanner').value;
+
+        document.getElementById('outRollNo').innerText = rollNo;
+        document.getElementById('outStudentName').innerText = studentName;
+        document.getElementById('outClassSec').innerText = document.getElementById('inClassSec').value;
+        document.getElementById('outAdmNo').innerText = admNo;
+        document.getElementById('outFather').innerText = document.getElementById('inFather').value;
+        document.getElementById('outMother').innerText = document.getElementById('inMother').value;
+        document.getElementById('outDob').innerText = document.getElementById('inDob').value;
+
+        document.getElementById('outCentre').innerText = document.getElementById('inCentre').value;
+        document.getElementById('outReporting').innerText = document.getElementById('inReporting').value;
+        document.getElementById('outInstructions').innerText = document.getElementById('inInstructions').value;
+
+        document.getElementById('outClassTeacher').innerText = document.getElementById('inClassTeacher').value;
+        document.getElementById('outController').innerText = document.getElementById('inController').value;
+        document.getElementById('outIssueDate').innerText = document.getElementById('inIssueDate').value;
+        document.getElementById('outCardId').innerText = "AC-2026-" + rollNo;
+
+        const qrData = encodeURIComponent(`School: ${schoolName} | Roll: ${rollNo} | Name: ${studentName} | Adm: ${admNo}`);
+        document.getElementById('outQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${qrData}`;
+    }
+
+    function previewImage(event, targetId, altText) {
+        const reader = new FileReader();
+        reader.onload = function() {
+            const box = document.getElementById(targetId);
+            box.innerHTML = `<img src="${reader.result}" alt="${altText}">`;
+        };
+        if (event.target.files[0]) {
+            reader.readAsDataURL(event.target.files[0]);
+        }
+    }
+
+    function clearStudentFields() {
+        document.getElementById('inRollNo').value = '';
+        document.getElementById('inAdmNo').value = '';
+        document.getElementById('inStudentName').value = '';
+        document.getElementById('inClassSec').value = '';
+        document.getElementById('inDob').value = '';
+        document.getElementById('inFather').value = '';
+        document.getElementById('inMother').value = '';
+        document.getElementById('inPhoto').value = '';
+        document.getElementById('outPhotoBox').innerHTML = 'Photo';
+        updateCard();
+    }
+</script>
+
+</body>
+</html>
